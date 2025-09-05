@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendamento - Hospitais Pep Vida</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #0278ff;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Agendamento</h2>
+
+    <label>O que deseja agendar?</label>
+    <select id="escolha">
+      <option value="">Selecione</option>
+      <option value="Consulta">Consulta</option>
+      <option value="Exame">Exame</option>
+    </select>
+
+    <label>Qual tipo?</label>
+    <input type="text" id="tipo" placeholder="Ex: Cardiologista, Raio-X">
+
+    <label>Data</label>
+    <input type="date" id="data">
+
+    <label>Hora</label>
+    <input type="time" id="hora">
+
+    <button onclick="confirmar()">Confirmar Agendamento</button>
+  </div>
+
+  <script>
+    function confirmar() {
+      const escolha = document.getElementById("escolha").value;
+      const tipo = document.getElementById("tipo").value;
+      const data = document.getElementById("data").value;
+      const hora = document.getElementById("hora").value;
+
+      if (!escolha || !tipo || !data || !hora) {
+        alert("⚠️ Preencha todos os campos!");
+        return;
+      }
+
+      alert(
+        "Agendamento realizado com sucesso!\n\n" +
+        "Tipo: " + escolha + " - " + tipo + "\n" +
+        "Data: " + data + "\n" +
+        "Hora: " + hora + "\n\n" +
+        "Chegue 20 minutos antes para fazer sua ficha.\n" +
+        "Obrigado por escolher Hospitais Pep Vida!"
+      );
+    }
+  </script>
+</body>
+</html>
+
+echo "# teste-I-registro" >> README.md 
+git init 
+git add README.md 
+git commit -m "primeiro commit" 
+git branch -M main 
+git remote add origin https://github.com/pepink/teste-I-registro.git
+ git push -u origin main
